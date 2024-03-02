@@ -1,16 +1,58 @@
 **Lessons:**
-* _21-02-2024_ - [Lesson 00 - Presentation](#aula-00)
-* _03-03-2023_ - 
+* _26-02-2024_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
+* _28-02-2024_ - [Lesson 02 - Metadata, Classpath and Java Type System introduction](#aula-02)
+* _28-02-2024_ - [Lesson 03 - Members and static vs instance (non-static)](#aula-03)
 
-## <a name="aula-00">Lesson 00 - Presentation</a>
+## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
 * Bibliography and Lecturing methodology: github and slack.
-* Tools: `javac`, `javap`, `kotlinc`, JDK 17 and gradle.
+* Tools: `javac`, `javap`, `kotlinc`, JDK 17 and `gradle`.
 * Program outline in 3 parts:
   1. Java Type System and Reflection;
   2. Metaprogramming and Performance;
-  3. Iterators versus Sequences (`yield`). Generics and Reified type parameters.
+  3. Lazy processing.
 * Project in 3 parts according to program outline.
+* _Managed Runtime_ or _Execution Environment_ or informally _virtual machine_ (VM) or _runtime_.
+* _Execution Environment_ includes:
+  * Compiler,
+  * Programming languages,
+  * Standard libraries,
+  * Dependency manager (e.g. gradle, maven)
+  * Central Repository (e.g. Maven Central Repository, Nuget, NPM, etc)
+* Examples of languages targeting JVM: Java, kotlin, Scala, Clojure.
+* Examples of languages targeting Node: JavaScript, TypeScript, Kotlin.
+* JVM runs `.class` files with **bytecode**
+* JVM translates **bytecode** to machine code (e.g. IA-32, AMD64, etc depending of the CPU)
+* In Javascript ecosystem modules are deployed in source code i.e. Javascript.
+* Distinguish between Programming Language `<versus>` VM
 
-## <a name="aula-01">Lesson 01 - ....</a>
+## <a name="aula-02">Lesson 02 - Metadata, Classpath and Java Type System introduction</a>
 
+* One file `.class` for each _class_ definition
+* **Metadata**:
+  * _data that provides information about other data_
+  * In a `.class` the metadata provides a **description** and **structure** of a **Type**.
+* Using javap -c -p AppKt.class to inspect **metadata** and **bytecode** definition of class `AppKt`
+* CLASSPATH
+  * e.g. `-cp . - local folder`
+  * e.g. `-cp '.:~/JetBrains/IntelliJIdea2022.2/plugins/Kotlin/lib/*'`
+  * (for windows use ; rather than :)
+***
+* _Type System_ - Set of **rules** and principles that specify how types are **defined** and **behave**.
+* Two kinds of types: **Primitive** and **Reference** types.
+* Classes have **Members**
+* **Members** may be: _Fields_ or _Methods_.
+* There are **NO properties** in Java Type System.
+* Using `javap -p StudentPerson.class` to inspect **metadata**
+* The **fully qualified name** of a class includes its _package name_.
+* **Constructor** is a method with the name `<init>` returning void.
+
+## <a name="aula-03">Lesson 03 - Members and static vs instance (non-static)</a>
+
+* Member access syntax: `Receiver.Member`.
+* The **Receiver** is the target of the member access and it is a **Type** (for static members) or an **Object** (for non-static/instance members).
+* JOL - _Java Object Layout_:
+  * `java -cp .;jol-cli-0.17-full.jar org.openjdk.jol.Main estimates <classqualifiedname>`
+  * (linux replace `;` by `:` on `-cp` (_classpath_))
+* **Object header** = **mark word** (used for hash, locks, GC, etc) + **class word** (class-specific metadata).
+* Fields alignment, reorder and padding gap.
