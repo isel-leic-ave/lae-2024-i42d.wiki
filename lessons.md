@@ -1,9 +1,11 @@
 **Lessons:**
-* _26-02-2024_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
-* _28-02-2024_ - [Lesson 02 - Metadata, Classpath and Java Type System introduction](#aula-02)
-* _28-02-2024_ - [Lesson 03 - Members and static vs instance (non-static)](#aula-03)
+* _23-02-2024_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#lesson-01)
+* _26-02-2024_ - [Lesson 02 - Types of Programming Languages. JVM Metadata, Classpath and Java Type System introduction](#lesson-02)
+* _28-02-2024_ - [Lesson 03 - JVM programs distribution and running](#lesson-03)
 
-## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
+## <a name="lesson-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
+
+_23-02-2024 (G0.08)_
 
 * Bibliography and Lecturing methodology: github and slack.
 * Tools: `javac`, `javap`, `kotlinc`, JDK 17 and `gradle`.
@@ -26,7 +28,24 @@
 * In Javascript ecosystem modules are deployed in source code i.e. Javascript.
 * Distinguish between Programming Language `<versus>` VM
 
-## <a name="aula-02">Lesson 02 - Metadata, Classpath and Java Type System introduction</a>
+## <a name="lesson-02">Lesson 02 - Types of Programming Languages. JVM Metadata, Classpath and Java Type System introduction</a>
+
+_26-02-2024 (G0.08)_
+
+### Programming Languages
+
+* Compiled vs non compiles programming languages
+  * Compilation -> Transalation in compile time.
+    * Translation occurs only once
+  * Interpretation -> Translation/Interpretation at runtime
+    * Translation occurs each time the program runs
+* The need for Virtual Machines
+  * Reduce the number of needed compilers
+  * Code portability
+
+***
+
+### Java Virtual Machine
 
 * One file `.class` for each _class_ definition
 * **Metadata**:
@@ -38,6 +57,18 @@
   * e.g. `-cp '.:~/JetBrains/IntelliJIdea2022.2/plugins/Kotlin/lib/*'`
   * (for windows use ; rather than :)
 ***
+
+
+## <a name="lesson-03">Lesson 03 - JVM programs distribution and running</a>
+
+* The **fully qualified name** of a class includes its _package name_.
+* In the JVM the types are always used with its full qualified name.
+* Distributing Java Programs
+  * Jar file creation
+  * Executable jar file creation including the main class fully qualified name in `META-INF\MANIFEST.MF`
+
+## <a name="lesson-04">Lesson 04 - Members and static vs instance (non-static)</a>
+
 * _Type System_ - Set of **rules** and principles that specify how types are **defined** and **behave**.
 * Two kinds of types: **Primitive** and **Reference** types.
 * Classes have **Members**
@@ -47,12 +78,47 @@
 * The **fully qualified name** of a class includes its _package name_.
 * **Constructor** is a method with the name `<init>` returning void.
 
-## <a name="aula-03">Lesson 03 - Members and static vs instance (non-static)</a>
 
 * Member access syntax: `Receiver.Member`.
 * The **Receiver** is the target of the member access and it is a **Type** (for static members) or an **Object** (for non-static/instance members).
 * JOL - _Java Object Layout_:
-  * `java -cp .;jol-cli-0.17-full.jar org.openjdk.jol.Main estimates <classqualifiedname>`
+  * `java -jar jol-cli.jar internals -classpath ./build/classes pt.isel.SavingsAccount`
   * (linux replace `;` by `:` on `-cp` (_classpath_))
 * **Object header** = **mark word** (used for hash, locks, GC, etc) + **class word** (class-specific metadata).
 * Fields alignment, reorder and padding gap.
+
+
+## <a name="aula-06">Lesson 06 - Boxing and Unboxing</a>
+
+_12-03-2024 (E1.09)_
+
+* Static initializer: initializes static fields.
+* Boxing and Unboxing.
+*
+* Interfaces represent abstract types that cannot be instantiated too.
+* Abstract classes cannot be directly instantiated.
+*
+* Nested classes.
+* Inner classes: non-static in Java or inner in Kotlin.
+* Override
+* Names collision and Member access ambiguity
+* Methods call resolution
+* Anonymous classes.
+
+
+### Nested, Inner, Abstract classes, Virtual Methods
+* **Nested** classes.
+* **Inner** classes: non-static in Java or `inner` in Kotlin.
+* **Abstract** classes cannot be directly instantiated.
+* **Interfaces** represent **abstract** types that cannot be instantiated too.
+* **Override**
+* Names **collision** and Member access ambiguity
+* Methods call **resolution**: Fields, Methods, and Virtual Methods.
+
+### Anonymous Types
+
+* **Anonymous Classes** in Java
+* **Object Expressions** in Kotlin
+* Resulting types from compilation:
+  * Java: **always** includes a field `this$0` to the outer class (i.e. inner)
+  * Kotlin: **only** includes a field `this$0` if it uses the outer class scope.
